@@ -455,12 +455,15 @@ h2 {
 /* Botões lado a lado, cada um ocupando metade */
 .card-links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
 .btn {
-  flex: 1;
-  display: flex;
+  flex: 0 0 calc(50% - 4px);
+  min-width: 0;
+  white-space: nowrap;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -471,6 +474,9 @@ h2 {
   color: var(--text-soft);
   transition: color 0.15s, transform 0.15s;
 }
+.btn:only-child {
+  flex-basis: 100%;
+}
 .btn:focus-visible {
   color: var(--accent);
   outline: 2px solid var(--accent);
@@ -480,6 +486,14 @@ h2 {
 @media (hover: hover) {
   .card:hover { transform: translateY(-4px); }
   .btn:hover  { color: var(--accent); transform: translateY(-2px); }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    padding: 8px 4px;
+    gap: 4px;
+    font-size: 11px;
+  }
 }
 
 /* ===== Skills ===== */
